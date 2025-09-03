@@ -4,7 +4,8 @@ status: backlog
 created: 2025-09-03T08:53:22Z
 progress: 0%
 prd: .claude/prds/intelligent-workflows.md
-github: [Will be updated when synced to GitHub]
+github: https://github.com/q250305917/intelligent-workflow/issues/1
+updated: 2025-09-03T09:33:33Z
 ---
 
 # Epic: intelligent-workflows
@@ -170,16 +171,16 @@ class Execution:
 - Week 6结束：MVP版本就绪，可部署生产环境
 
 ## Tasks Created
-- [ ] 001.md - 项目初始化与基础框架 (parallel: true, 8h)
-- [ ] 002.md - 工作流引擎封装 (parallel: false, 16h)
-- [ ] 003.md - 调度系统集成 (parallel: true, 12h)
-- [ ] 004.md - LLM节点开发 (parallel: true, 16h)
-- [ ] 005.md - 飞书连接器开发 (parallel: true, 12h)
-- [ ] 006.md - 数据处理节点 (parallel: true, 14h)
-- [ ] 007.md - API接口开发 (parallel: false, 20h)
-- [ ] 008.md - 示例工作流实现 (parallel: false, 16h)
-- [ ] 009.md - 监控日志系统 (parallel: true, 12h)
-- [ ] 010.md - 文档和测试完善 (parallel: true, 18h)
+- [ ] #10 - 监控日志系统 (parallel: true)
+- [ ] #11 - 文档和测试完善 (parallel: true)
+- [ ] #2 - 项目初始化与基础框架 (parallel: true)
+- [ ] #3 - 工作流引擎封装 (parallel: false)
+- [ ] #4 - 调度系统集成 (parallel: true)
+- [ ] #5 - LLM节点开发 (parallel: true)
+- [ ] #6 - 飞书连接器开发 (parallel: true)
+- [ ] #7 - 数据处理节点 (parallel: true)
+- [ ] #8 - API接口开发 (parallel: false)
+- [ ] #9 - 示例工作流实现 (parallel: false)
 
 **总任务数：** 10个  
 **并行任务：** 7个  
