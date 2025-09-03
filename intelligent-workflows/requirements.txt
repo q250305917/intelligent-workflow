@@ -16,6 +16,11 @@ alembic==1.12.1
 # 异步HTTP客户端
 httpx==0.25.2
 
+# 工作流引擎相关
+langgraph==0.2.16
+langchain-core>=0.2.27,<0.3
+pyyaml==6.0.1
+
 # 日志和监控
 loguru==0.7.2
 psutil==6.0.0

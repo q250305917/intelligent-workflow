@@ -1,0 +1,146 @@
+# 简单工作流示例配置
+# 演示基本的任务链、条件分支和错误处理功能
+
+id: "simple_workflow"
+name: "简单工作流示例"
+version: "1.0.0"
+description: "这是一个演示基本功能的简单工作流，包含任务执行、条件判断和错误处理"
+
+# 全局参数配置
+global_parameters:
+  debug: true
+  timeout: 300
+  max_retries: 3
+
+# 工作流级别的重试配置
+retry_config:
+  max_retries: 3
+  retry_delay: 1
+  backoff_factor: 2
+
+# 节点定义
+nodes:
+  # 开始节点
+  - id: "start"
+    name: "开始"
+    type: "start"
+    description: "工作流开始节点"
+
+  # 数据准备任务
+  - id: "prepare_data"
+    name: "数据准备"
+    type: "task"
+    description: "准备工作流执行所需的数据"
+    handler: "examples.handlers.prepare_data_handler"
+    parameters:
+      data_source: "local"
+      format: "json"
+    timeout: 60
+    retry_config:
+      max_retries: 2
+      retry_delay: 2
+
+  # 数据处理任务
+  - id: "process_data"
+    name: "数据处理"
+    type: "task"
+    description: "处理准备好的数据"
+    handler: "examples.handlers.process_data_handler"
+    parameters:
+      algorithm: "standard"
+      batch_size: 100
+    depends_on: ["prepare_data"]
+    timeout: 120
+
+  # 条件判断节点
+  - id: "check_result"
+    name: "结果检查"
+    type: "condition"
+    description: "检查数据处理结果是否满足要求"
+    conditions:
+      success: "node_results.get('process_data', {}).get('status') == 'success'"
+      has_data: "len(node_results.get('process_data', {}).get('data', [])) > 0"
+    depends_on: ["process_data"]
+
+  # 成功分支 - 保存结果
+  - id: "save_result"
+    name: "保存结果"
+    type: "task"
+    description: "保存处理成功的结果"
+    handler: "examples.handlers.save_result_handler"
+    parameters:
+      output_format: "json"
+      backup: true
+    depends_on: ["check_result"]
+    timeout: 30
+
+  # 失败分支 - 错误处理
+  - id: "handle_error"
+    name: "错误处理"
+    type: "task"
+    description: "处理执行失败的情况"
+    handler: "examples.handlers.error_handler"
+    parameters:
+      notify_admin: true
+      create_report: true
+    timeout: 30
+
+  # 清理任务
+  - id: "cleanup"
+    name: "资源清理"
+    type: "task"
+    description: "清理临时资源和缓存"
+    handler: "examples.handlers.cleanup_handler"
+    parameters:
+      clean_temp: true
+      clean_cache: true
+    timeout: 30
+
+  # 结束节点
+  - id: "end"
+    name: "结束"
+    type: "end"
+    description: "工作流结束节点"
+
+# 边定义（节点间的连接关系）
+edges:
+  # 开始 -> 数据准备
+  - from_node: "start"
+    to_node: "prepare_data"
+
+  # 数据准备 -> 数据处理
+  - from_node: "prepare_data"
+    to_node: "process_data"
+
+  # 数据处理 -> 结果检查
+  - from_node: "process_data"
+    to_node: "check_result"
+
+  # 结果检查 -> 保存结果（成功条件）
+  - from_node: "check_result"
+    to_node: "save_result"
+    condition: "node_results.get('check_result', {}).get('conditions', {}).get('success', False)"
+
+  # 结果检查 -> 错误处理（失败条件）
+  - from_node: "check_result"
+    to_node: "handle_error"
+    condition: "not node_results.get('check_result', {}).get('conditions', {}).get('success', False)"
+
+  # 保存结果 -> 清理
+  - from_node: "save_result"
+    to_node: "cleanup"
+
+  # 错误处理 -> 清理
+  - from_node: "handle_error"
+    to_node: "cleanup"
+
+  # 清理 -> 结束
+  - from_node: "cleanup"
+    to_node: "end"
+
+# 工作流元数据
+metadata:
+  author: "工作流引擎"
+  created_at: "2024-09-03"
+  tags: ["example", "basic", "demo"]
+  category: "tutorial"
