@@ -15,6 +15,11 @@ alembic==1.12.1
 
 # 异步HTTP客户端
 httpx==0.25.2
+aiohttp==3.9.1
+
+# 连接器相关
+lark-oapi==1.4.22
+tenacity==8.2.3
 
 # 工作流引擎相关
 langgraph==0.2.16
