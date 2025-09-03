@@ -87,6 +87,62 @@ class WorkflowConfig(BaseSettings):
         env_prefix = "WORKFLOW_"
 
 
+class SchedulerConfig(BaseSettings):
+    """调度器相关配置"""
+    # Redis配置
+    REDIS_URL: str = Field(
+        default="redis://localhost:6379/0",
+        description="Redis连接URL"
+    )
+    
+    # 调度器配置
+    MAX_WORKERS: int = Field(
+        default=10,
+        description="最大工作者线程数"
+    )
+    TIMEZONE: str = Field(
+        default="Asia/Shanghai",
+        description="调度器时区"
+    )
+    
+    # 队列配置
+    QUEUE_NAME: str = Field(
+        default="workflow_tasks",
+        description="任务队列名称"
+    )
+    MAX_RETRIES: int = Field(
+        default=3,
+        description="任务最大重试次数"
+    )
+    
+    # 监控配置
+    ENABLE_MONITORING: bool = Field(
+        default=True,
+        description="是否启用监控"
+    )
+    METRIC_RETENTION_HOURS: int = Field(
+        default=24,
+        description="指标数据保留时间（小时）"
+    )
+    ALERT_CHECK_INTERVAL: int = Field(
+        default=60,
+        description="告警检查间隔（秒）"
+    )
+    
+    # 清理配置
+    CLEANUP_COMPLETED_TASKS_DAYS: int = Field(
+        default=7,
+        description="清理已完成任务的保留天数"
+    )
+    AUTO_CLEANUP_ENABLED: bool = Field(
+        default=True,
+        description="是否启用自动清理"
+    )
+
+    class Config:
+        env_prefix = "SCHEDULER_"
+
+
 class LoggingConfig(BaseSettings):
     """日志配置"""
     LOG_LEVEL: str = Field(default="INFO", description="日志级别")
@@ -123,6 +179,7 @@ class Settings(BaseSettings):
     api: APIConfig = APIConfig()
     security: SecurityConfig = SecurityConfig()
     workflow: WorkflowConfig = WorkflowConfig()
+    scheduler: SchedulerConfig = SchedulerConfig()
     logging: LoggingConfig = LoggingConfig()
 
     class Config:

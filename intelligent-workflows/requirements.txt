@@ -21,6 +21,10 @@ langgraph==0.2.16
 langchain-core>=0.2.27,<0.3
 pyyaml==6.0.1
 
+# 任务调度相关
+apscheduler==3.10.4
+redis==5.0.1
+
 # 日志和监控
 loguru==0.7.2
 psutil==6.0.0
