@@ -14,12 +14,12 @@ import logging
 from typing import Any, Dict, List, Optional
 from datetime import datetime
 
-from ..workflow.nodes import BaseNode, NodeExecutionError
-from ..workflow.config import NodeConfig
-from ..workflow.state import WorkflowState
+from ...workflow.nodes import BaseNode, NodeExecutionError
+from ...workflow.config import NodeConfig
+from ...workflow.state import WorkflowState
 from .connector import FeishuConnector
 from .models import FeishuQueryOptions
-from ..connectors.base import ConnectorConfig
+from ..base import ConnectorConfig
 
 logger = logging.getLogger(__name__)
 
